@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-22
 **Last reconciled:** 2026-08-30
-**Status:** local v0.2 engineering gate, independent no-blocker release review, public repository, and hosted CI passed; source tag/release pending.
+**Status:** v0.2 engineering gate, independent no-blocker release review, public repository, hosted CI, and source release passed.
 
 ## Product outcome
 
@@ -58,7 +58,8 @@ Celery, Redis, Postgres, Node, cloud storage, external services, and a plugin ma
 - [x] Portfolio claims preserve the single-training-seed/local-protocol boundary and distinguish smoke verification from learning evidence.
 - [x] The consolidated 265-test zero-warning suite, public/leak scans, browser, build, and restricted-container checks pass.
 - [x] Independent v0.2 product, UX, reliability, privacy, security, provenance, and release review issued GO with no blocking findings.
-- [x] Hosted CI run [33322950552](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33322950552) passes all configured gates, including real Pong/ALE integration.
+- [x] Release-commit hosted CI run [33323111259](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33323111259) passes all configured gates, including real Pong/ALE integration.
+- [x] Public source tag/release [`v0.2.0`](https://github.com/NavidBroumandfar/arcade-rl-studio/releases/tag/v0.2.0) resolves to green commit `542c5bc`.
 - [x] The prior independent product, UX, reliability, privacy, security, and release review found no blocking issue for the local v0.1 gate on 2026-08-22.
 
 ## Honest product limits
@@ -67,4 +68,4 @@ The imported checkpoint identity is registered but its bytes are not public, so 
 
 ## Authority boundary
 
-Local implementation, tests, browser checks, container checks, the public repository, commits, push, hosted CI, and final-gated source release were authorized. The repository and hosted CI now exist; the `v0.2.0` source tag/release is the remaining step. Deployment, credential exposure, production mutation, purchases, hosted services, public checkpoints, and publication of model binaries remain unauthorized.
+Local implementation, tests, browser checks, container checks, the public repository, commits, push, hosted CI, and final-gated source release were authorized and are complete. Deployment, credential exposure, production mutation, purchases, hosted services, package-registry publication, public checkpoints, and publication of model binaries remain unauthorized.

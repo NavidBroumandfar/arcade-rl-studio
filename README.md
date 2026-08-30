@@ -19,7 +19,7 @@ The v0.2 local feature set, consolidated engineering gate, independent no-blocke
 - create, poll, cancel, unavailable-artifact, desktop, and mobile states have been exercised in a browser;
 - the CPU container has passed health, non-root, restricted-runtime, real-pipeline, and persistent-volume checks.
 
-This is a local portfolio product, not a hosted or production-hardened service. The public source repository and hosted CI are live; the `v0.2.0` source tag/release is the remaining authorized release step. No deployment, hosted service, or public checkpoint is part of the documented product state.
+This is a local portfolio product, not a hosted or production-hardened service. The public source repository, hosted CI, and [`v0.2.0` source release](https://github.com/NavidBroumandfar/arcade-rl-studio/releases/tag/v0.2.0) are live. No deployment, hosted service, package-registry publication, or public checkpoint is part of the documented product state.
 
 ## Quick start
 
@@ -156,7 +156,7 @@ node --check src/arcade_rl/web/static/app.js
 uv build
 ```
 
-The consolidated local gate passed on 2026-08-30: 265 tests with zero warnings, 90 public-boundary checks, Ruff lint and format, dashboard JavaScript syntax, gitleaks, and the `0.2.0` wheel/source build. Browser checks covered `1440`, `390`, and `320` pixel widths with no horizontal overflow, visible keyboard focus, controls of at least `44` pixels, real comparison data, and real PixelCatch playback. The exact-current rebuilt 303 MB CPU container passed health, UID/restriction checks, a real PixelCatch pipeline, registered ten-seed checkpoint evaluation, genuine playback, and registry persistence across restart. Hosted [GitHub Actions run 33322950552](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33322950552) passed locked setup, boundary, non-integration, PixelCatch, real Pong/ALE integration, lint, format, JavaScript, and package-build gates.
+The consolidated local gate passed on 2026-08-30: 265 tests with zero warnings, 90 public-boundary checks, Ruff lint and format, dashboard JavaScript syntax, gitleaks, and the `0.2.0` wheel/source build. Browser checks covered `1440`, `390`, and `320` pixel widths with no horizontal overflow, visible keyboard focus, controls of at least `44` pixels, real comparison data, and real PixelCatch playback. The exact-current rebuilt 303 MB CPU container passed health, UID/restriction checks, a real PixelCatch pipeline, registered ten-seed checkpoint evaluation, genuine playback, and registry persistence across restart. Hosted release-commit [GitHub Actions run 33323111259](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33323111259) passed locked setup, boundary, non-integration, PixelCatch, real Pong/ALE integration, lint, format, JavaScript, and package-build gates.
 
 ## Public boundary
 
@@ -173,4 +173,4 @@ Do not add private source documents, personal identifiers, ROMs, copyrighted gam
 - [Limitations](docs/LIMITATIONS.md)
 - [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md)
 
-Navid has authorized the final-gated Git/GitHub source release workflow. Deployment, credential exposure, production mutation, purchases, and publication of model binaries remain unauthorized.
+The authorized Git/GitHub source release workflow is complete. Deployment, credential exposure, production mutation, purchases, package-registry publication, and publication of model binaries remain unauthorized.

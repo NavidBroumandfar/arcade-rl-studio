@@ -3,7 +3,7 @@
 **Snapshot:** 2026-08-30
 **Product state:** locally demonstrable v0.2 engineering gate and independent no-blocker release review passed
 **Repository:** `/Users/navidbr/Projects/ai-systems/arcade-rl-studio`
-**Git:** public `main` at <https://github.com/NavidBroumandfar/arcade-rl-studio>; first commit and push complete; `v0.2.0` source tag/release ready after the final release-commit CI gate
+**Git:** public `main` at <https://github.com/NavidBroumandfar/arcade-rl-studio>; [`v0.2.0`](https://github.com/NavidBroumandfar/arcade-rl-studio/releases/tag/v0.2.0) is a published source release from green commit `542c5bc`
 
 ## Verified product workflow
 
@@ -40,7 +40,7 @@ The API/dashboard can compare two explicit checkpoint evaluation IDs. It calcula
 | Docker | Rebuilt 303 MB image; digest-pinned Python `3.13.15` slim base and pinned `uv 0.11.18`; UID `10001`; read-only/drop-cap/no-new-privileges; real PixelCatch pipeline and restart persistence pass |
 | Dependency hygiene | Starlette tests use `httpx2` without the prior compatibility warning; SQLite connections close without leaked resource warnings |
 | Runtime matrix | Local macOS uses Python `3.13.12`; hosted CI uses uv-managed Linux Python `3.13.13`; the container uses Linux Python `3.13.15`; no cross-platform bit identity is claimed |
-| CI | Hosted run [33322950552](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33322950552) passed boundary, non-integration, PixelCatch, real Pong/ALE integration, lint, format, JavaScript, and build with pinned inputs |
+| CI | Release-commit run [33323111259](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33323111259) passed boundary, non-integration, PixelCatch, real Pong/ALE integration, lint, format, JavaScript, and build with pinned inputs |
 
 ## Imported learning evidence
 
@@ -57,8 +57,8 @@ This is descriptive evidence from one local training seed and one evaluation seq
 
 The bounded Pong and PixelCatch pipelines prove local product paths, not learning quality. The historical million-transition Pong record supplies the only learning evidence and retains its single-training-seed caveat. Repeating evaluation seeds for one checkpoint does not create multiple training seeds or establish stability. Replay and emulator state are not serialized; any resume must be labeled a discontinuous warm restart and cannot support a continuous-run claim.
 
-The consolidated local suite and browser/container confirmation passed on 2026-08-30. The independent v0.2 product, UX, reliability, privacy, security, provenance, and release review then issued a binary GO with no blocking findings. The public repository, first push, and hosted CI are verified; the source tag/release remains the final authorized release step.
+The consolidated local suite and browser/container confirmation passed on 2026-08-30. The independent v0.2 product, UX, reliability, privacy, security, provenance, and release review then issued a binary GO with no blocking findings. The public repository, release-commit hosted CI, `v0.2.0` tag, and GitHub source release are verified.
 
 ## Explicit non-actions
 
-The public repository, commits, push, and hosted CI are complete under Navid's authorization. The `v0.2.0` source tag/release remains authorized once its commit is green. No deployment, credential exposure, production mutation, purchase, hosted service, public checkpoint, or model-binary publication has been performed or authorized.
+The public repository, commits, push, hosted CI, `v0.2.0` tag, and source release are complete under Navid's authorization. No deployment, credential exposure, production mutation, purchase, hosted service, package-registry publication, public checkpoint, or model-binary publication has been performed or authorized.

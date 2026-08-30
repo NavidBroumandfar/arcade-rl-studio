@@ -5,7 +5,7 @@
 
 ## Now / Next / Later
 
-### Now — v0.2 local release gate and authorized GitHub source release
+### Now — v0.2 release complete
 
 | Outcome | Status | Acceptance evidence | Dependency |
 |---|---|---|---|
@@ -15,8 +15,8 @@
 | Remove test-client and leaked-connection warnings | **Done** | `httpx2` removes the Starlette compatibility warning; SQLite resources close explicitly | None |
 | Run the consolidated local v0.2 engineering gate | **Done** | 265 zero-warning tests, 90 boundary checks, lint, format, JavaScript, build, browser, gitleaks, and restricted container pass | None |
 | Independent v0.2 release review | **Done** | Binary GO; no blocking product, UX, reliability, privacy, security, provenance, or release finding | Local engineering gate |
-| Establish the public GitHub repository and hosted CI evidence | **Done** | Public `main` and hosted CI run 33322950552 pass | Final local gate |
-| Publish the `v0.2.0` source tag/release | **Authorized; pending** | Release commit passes hosted CI, tag resolves to it, and GitHub source release is public | Hosted release-commit CI |
+| Establish the public GitHub repository and hosted CI evidence | **Done** | Public `main` and release-commit hosted CI run 33323111259 pass | Final local gate |
+| Publish the `v0.2.0` source tag/release | **Done** | Tag resolves to green commit `542c5bc`; GitHub source release is public | Hosted release-commit CI |
 
 ### Completed locally for v0.2 — subject to the final release gate
 

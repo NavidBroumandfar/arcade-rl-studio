@@ -51,4 +51,4 @@ The CPU-only Docker/Compose path uses a digest-pinned Python `3.13.15` slim base
 
 ## Reporting a concern
 
-Stop the affected local run, preserve its terminal/error record, and record the relevant route, profile, and artifact ID without including secrets. Navid has authorized the final-gated Git/GitHub source release workflow. Deployment, credential exposure, production mutation, purchases, and publication of model binaries remain unauthorized.
+Stop the affected local run, preserve its terminal/error record, and record the relevant route, profile, and artifact ID without including secrets. The authorized Git/GitHub source release workflow is complete. Deployment, credential exposure, production mutation, purchases, package-registry publication, and publication of model binaries remain unauthorized.
