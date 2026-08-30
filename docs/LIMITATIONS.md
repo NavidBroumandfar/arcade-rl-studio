@@ -27,7 +27,7 @@ These limits are part of the product evidence and must remain visible in demonst
 - Resume is therefore a discontinuous warm restart that must name the parent digest and boundary. It is not bit-for-bit continuation and is barred from continuous-run claims.
 - PyTorch checkpoint loading is trusted-local only; untrusted model files must not be loaded.
 - CPU, MPS, and CUDA can differ in runtime and numerical behavior. A CPU smoke pass does not prove equivalence to a host-MPS run.
-- Local macOS development uses Python `3.13.12`; container and CI use Linux Python `3.13.15`. Locked dependencies and pinned build inputs do not imply bit-for-bit cross-platform identity.
+- Local macOS development uses Python `3.13.12`, hosted CI uses uv-managed Linux Python `3.13.13`, and the container uses Linux Python `3.13.15`. Locked dependencies and pinned build inputs do not imply bit-for-bit cross-platform identity.
 - Full Pong training is compute-intensive and depends on the installed ALE/PyTorch stack.
 
 ## Artifact availability and provenance

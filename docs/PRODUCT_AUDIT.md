@@ -52,7 +52,7 @@ Celery, Redis, Postgres, Node, cloud storage, external services, and a plugin ma
 - [x] Dashboard charts real records and handles empty, error, unavailable-playback, desktop, and mobile states.
 - [x] Playback is real registered-checkpoint inference; a missing checkpoint never produces simulated success.
 - [x] CPU Docker/Compose health, UID `10001`, read-only/drop-cap restrictions, real pipeline, and volume persistence pass locally.
-- [x] Container base digest, `uv`, CI actions, and CI Python/uv runtimes are pinned; local macOS Python `3.13.12` and Linux Python `3.13.15` remain distinct.
+- [x] Container base digest, `uv`, CI actions, and CI Python/uv runtimes are pinned; local macOS `3.13.12`, hosted CI Linux `3.13.13`, and container Linux `3.13.15` remain explicit and distinct.
 - [x] The Starlette test client uses `httpx2` without its prior compatibility warning; registry/test connections close without leaked `ResourceWarning` reports.
 - [x] CI configuration covers locked setup, boundary, non-integration, PixelCatch, conditional ALE, Ruff, format, JavaScript, and build gates.
 - [x] Portfolio claims preserve the single-training-seed/local-protocol boundary and distinguish smoke verification from learning evidence.

@@ -136,7 +136,7 @@ docker compose down
 
 The local image uses a digest-pinned Python `3.13.15` slim base and pinned `uv 0.11.18`, runs as UID `10001`, exposes the service only through the Compose loopback mapping, uses a read-only root filesystem, drops all Linux capabilities, enables `no-new-privileges`, and persists `/app/data` in a named volume. Host MPS acceleration is not available inside this CPU image.
 
-Local macOS development uses Python `3.13.12`; container and CI verification target Linux Python `3.13.15`. Repeated local results are descriptive and do not imply bit-for-bit identity across operating systems, devices, or Python builds.
+Local macOS development uses Python `3.13.12`, hosted CI uses uv-managed Linux Python `3.13.13`, and the CPU container uses Python `3.13.15`. Repeated results are descriptive and do not imply bit-for-bit identity across operating systems, devices, or Python builds.
 
 ## Verification
 

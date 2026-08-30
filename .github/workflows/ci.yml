@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      UV_PYTHON: "3.13.15"
+      UV_PYTHON: "3.13.13"
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,7 +27,7 @@ jobs:
           enable-cache: true
 
       - name: Set up Python
-        run: uv python install 3.13.15
+        run: uv python install 3.13.13
 
       - name: Verify lockfile
         run: uv lock --check

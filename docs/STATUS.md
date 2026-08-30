@@ -39,7 +39,7 @@ The API/dashboard can compare two explicit checkpoint evaluation IDs. It calcula
 | Playback | Registered local checkpoint yields 24 genuine frames; imported checkpoint without bytes is gated |
 | Docker | Rebuilt 303 MB image; digest-pinned Python `3.13.15` slim base and pinned `uv 0.11.18`; UID `10001`; read-only/drop-cap/no-new-privileges; real PixelCatch pipeline and restart persistence pass |
 | Dependency hygiene | Starlette tests use `httpx2` without the prior compatibility warning; SQLite connections close without leaked resource warnings |
-| Runtime matrix | Local macOS uses Python `3.13.12`; container/CI use Linux Python `3.13.15`; no cross-platform bit identity is claimed |
+| Runtime matrix | Local macOS uses Python `3.13.12`; hosted CI uses uv-managed Linux Python `3.13.13`; the container uses Linux Python `3.13.15`; no cross-platform bit identity is claimed |
 | CI | Actions and Python/uv inputs are pinned; workflow covers boundary, non-integration, PixelCatch, conditional ALE, lint, format, JavaScript, and build; hosted execution awaits the first authorized push |
 
 ## Imported learning evidence

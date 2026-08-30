@@ -23,7 +23,7 @@
 |---|---|---|---|
 | Fixed-seed registered checkpoint evaluation | **Done locally** | CPU, epsilon `0`, seeds `1000..1009`, raw records, population aggregates, target hashes, immutable evaluation artifact | Final suite |
 | Descriptive comparison experience | **Done locally** | Dashboard/API resolve registry records, require protocol matches for deltas, and show uncertainty/caveats without winner or significance claims | Final browser/API review |
-| Runtime reproducibility boundary | **Done locally** | Local macOS Python `3.13.12` and container/CI Linux Python `3.13.15` are explicit; no cross-platform bit identity claim | Final container gate |
+| Runtime reproducibility boundary | **Done locally** | Local macOS `3.13.12`, hosted CI Linux `3.13.13`, and container Linux `3.13.15` are explicit; no cross-platform bit identity claim | Final container gate |
 | Second environment proof | **Done locally** | PixelCatch passes the named DQN/image run, registry, evaluation, and real playback lifecycle | Final integration gate |
 
 ### Later — evidence-led expansion
