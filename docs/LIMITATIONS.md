@@ -50,8 +50,8 @@ These limits are part of the product evidence and must remain visible in demonst
 ## Release and CI scope
 
 - Wheel/sdist, local CI-equivalent commands, and the Docker workflow pass locally.
-- `.github/workflows/ci.yml` is configured and pinned, but no hosted CI run exists at this snapshot because the authorized first push has not occurred.
-- No commit, remote, hosted CI result, source release, deployment, public checkpoint, or production environment is part of the documented state until the release workflow actually completes.
+- Hosted CI passes the pinned workflow on public `main`; this does not make the local-only service production-ready or hosted.
+- No deployment, hosted service, public checkpoint, model-binary publication, or production environment is part of the documented state.
 
 ## Portfolio boundary
 

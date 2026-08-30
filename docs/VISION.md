@@ -38,7 +38,7 @@ A completed ArcadeRL Studio run should answer five questions without guesswork:
 
 The local product carries Pong and PixelCatch through subprocess execution, SQLite provenance, immutable artifacts, API/dashboard inspection, cancellation and recovery, and genuine checkpoint playback. A fixed checkpoint-evaluation profile records epsilon-`0` CPU episodes for seeds `1000..1009`; the dashboard compares only registry-backed, protocol-matched evidence and makes no winner or inferential claim.
 
-The consolidated local engineering suite and independent v0.2 no-blocker review pass. The authorized Git/GitHub source release and hosted CI are the remaining release gates.
+The consolidated local engineering suite, independent v0.2 no-blocker review, public repository, and hosted CI pass. The authorized `v0.2.0` source tag/release is the remaining release step.
 
 ### Next — evidence, only when justified
 

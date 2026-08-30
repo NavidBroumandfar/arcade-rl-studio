@@ -1,12 +1,14 @@
 # ArcadeRL Studio
 
+[![CI](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/workflows/ci.yml)
+
 ArcadeRL Studio is a local-first control plane for reproducible reinforcement-learning experiments. A named run moves through one subprocess, an append-only SQLite registry, immutable filesystem artifacts, evaluation, and genuine browser playback.
 
 Pong and the dependency-free PixelCatch task are the two implemented environments for the convolutional DQN. Small `EnvironmentAdapter`, `Policy`, and `Agent` protocols keep the orchestration boundary replaceable. PixelCatch proves the environment seam and shared image-based lifecycle; it does not prove algorithm extensibility.
 
 ## Product status
 
-The v0.2 local feature set, consolidated engineering gate, and independent no-blocker release review are complete. Hosted CI remains pending:
+The v0.2 local feature set, consolidated engineering gate, independent no-blocker release review, public repository, and hosted CI are complete:
 
 - named, bounded profiles run in isolated subprocesses;
 - lifecycle state, logs, source/config/runtime digests, checkpoints, evaluations, and artifacts are registered;
@@ -17,7 +19,7 @@ The v0.2 local feature set, consolidated engineering gate, and independent no-bl
 - create, poll, cancel, unavailable-artifact, desktop, and mobile states have been exercised in a browser;
 - the CPU container has passed health, non-root, restricted-runtime, real-pipeline, and persistent-volume checks.
 
-This is a local portfolio product, not a hosted or production-hardened service. Git/GitHub release work is authorized once the final local gate passes, but no commit, remote, hosted CI result, deployment, or public checkpoint is part of the state documented here.
+This is a local portfolio product, not a hosted or production-hardened service. The public source repository and hosted CI are live; the `v0.2.0` source tag/release is the remaining authorized release step. No deployment, hosted service, or public checkpoint is part of the documented product state.
 
 ## Quick start
 
@@ -154,7 +156,7 @@ node --check src/arcade_rl/web/static/app.js
 uv build
 ```
 
-The consolidated local gate passed on 2026-08-30: 265 tests with zero warnings, 90 public-boundary checks, Ruff lint and format, dashboard JavaScript syntax, gitleaks, and the `0.2.0` wheel/source build. Browser checks covered `1440`, `390`, and `320` pixel widths with no horizontal overflow, visible keyboard focus, controls of at least `44` pixels, real comparison data, and real PixelCatch playback. The exact-current rebuilt 303 MB CPU container passed health, UID/restriction checks, a real PixelCatch pipeline, registered ten-seed checkpoint evaluation, genuine playback, and registry persistence across restart. `.github/workflows/ci.yml` pins its action and Python/uv inputs and defines boundary, non-integration, PixelCatch, conditional ALE, lint, format, JavaScript, and build gates; no hosted CI result is claimed before the first authorized push.
+The consolidated local gate passed on 2026-08-30: 265 tests with zero warnings, 90 public-boundary checks, Ruff lint and format, dashboard JavaScript syntax, gitleaks, and the `0.2.0` wheel/source build. Browser checks covered `1440`, `390`, and `320` pixel widths with no horizontal overflow, visible keyboard focus, controls of at least `44` pixels, real comparison data, and real PixelCatch playback. The exact-current rebuilt 303 MB CPU container passed health, UID/restriction checks, a real PixelCatch pipeline, registered ten-seed checkpoint evaluation, genuine playback, and registry persistence across restart. Hosted [GitHub Actions run 33322950552](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33322950552) passed locked setup, boundary, non-integration, PixelCatch, real Pong/ALE integration, lint, format, JavaScript, and package-build gates.
 
 ## Public boundary
 

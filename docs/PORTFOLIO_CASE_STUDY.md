@@ -1,6 +1,6 @@
 # Portfolio Case Study: ArcadeRL Studio
 
-**Status:** factual local v0.2 case study; independent no-blocker release gate passed and hosted CI pending.
+**Status:** factual v0.2 case study; independent no-blocker release gate, public repository, and hosted CI passed.
 **Evidence boundary:** sanitized `evidence/` records plus locally verified runtime, evaluation, comparison, smoke, browser, package, and container checks.
 
 ## Problem
@@ -80,4 +80,4 @@ Resume remains intentionally conservative. Checkpoints do not serialize replay o
 
 ## Release boundary
 
-The consolidated v0.2 local gate passes: 265 zero-warning tests, 90 public-boundary checks, lint/format/JavaScript, gitleaks, package build, responsive browser checks, and an exact-current restricted 303 MB container with a real PixelCatch pipeline, registered ten-seed checkpoint evaluation, genuine playback, and restart persistence. An independent v0.2 product, UX, reliability, privacy, security, provenance, and release review issued a binary GO with no blocking findings. The CI workflow is configured and pinned but has not run on a hosted provider because the authorized first commit and push have not happened at this snapshot. Navid has authorized the final-gated Git/GitHub source release workflow. No deployment, remote model hosting, public checkpoint, production operation, or publication of model binaries is implied by this case study.
+The consolidated v0.2 local gate passes: 265 zero-warning tests, 90 public-boundary checks, lint/format/JavaScript, gitleaks, package build, responsive browser checks, and an exact-current restricted 303 MB container with a real PixelCatch pipeline, registered ten-seed checkpoint evaluation, genuine playback, and restart persistence. An independent v0.2 product, UX, reliability, privacy, security, provenance, and release review issued a binary GO with no blocking findings. Hosted GitHub Actions run [33322950552](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33322950552) passed the pinned workflow, including real Pong/ALE integration. The public repository is <https://github.com/NavidBroumandfar/arcade-rl-studio>; the `v0.2.0` source tag/release is the remaining authorized release step. No deployment, remote model hosting, public checkpoint, production operation, or publication of model binaries is implied by this case study.

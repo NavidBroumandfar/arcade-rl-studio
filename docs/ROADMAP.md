@@ -9,13 +9,14 @@
 
 | Outcome | Status | Acceptance evidence | Dependency |
 |---|---|---|---|
-| Reconcile vision, decisions, roadmap, architecture, audit, and status | **Done** | Documents agree on the local v0.2 boundary and pending external gates | None |
+| Reconcile vision, decisions, roadmap, architecture, audit, and status | **Done** | Documents agree on the v0.2 boundary and release evidence | None |
 | Keep the locked development toolchain current | **Done** | Ruff `0.16.5`, lock check, lint, tests, and build pass | None |
 | Pin container and CI build inputs | **Done** | Python base digest, `uv`, CI actions, and Linux Python version are explicit | Revisit upstream pins deliberately |
 | Remove test-client and leaked-connection warnings | **Done** | `httpx2` removes the Starlette compatibility warning; SQLite resources close explicitly | None |
 | Run the consolidated local v0.2 engineering gate | **Done** | 265 zero-warning tests, 90 boundary checks, lint, format, JavaScript, build, browser, gitleaks, and restricted container pass | None |
 | Independent v0.2 release review | **Done** | Binary GO; no blocking product, UX, reliability, privacy, security, provenance, or release finding | Local engineering gate |
-| Establish the public GitHub repository and hosted CI evidence | **Authorized; pending** | First commit, public remote, push, hosted CI, and clean release status | Final local gate |
+| Establish the public GitHub repository and hosted CI evidence | **Done** | Public `main` and hosted CI run 33322950552 pass | Final local gate |
+| Publish the `v0.2.0` source tag/release | **Authorized; pending** | Release commit passes hosted CI, tag resolves to it, and GitHub source release is public | Hosted release-commit CI |
 
 ### Completed locally for v0.2 — subject to the final release gate
 
@@ -49,7 +50,7 @@
 - [x] The prior TestClient compatibility warning and SQLite resource leaks are closed.
 - [x] Consolidated local suite and browser/container verification pass together.
 - [x] Independent v0.2 no-blocker review passes.
-- [ ] Authorized first commit, GitHub push, and hosted CI complete; documentation is updated with actual evidence.
+- [x] Authorized first commit, GitHub push, and hosted CI complete; documentation records actual evidence.
 
 ## v0.1 evidence archive
 
@@ -110,7 +111,7 @@
 
 ## Loop 5 — Packaging, container, and CI readiness
 
-**Status: verified locally; hosted CI unverified.**
+**Status: verified locally and in hosted CI.**
 
 - [x] Wheel and source distribution build from the locked project.
 - [x] Rebuilt CPU image is approximately 303 MB and uses PyTorch `2.13.0+cpu`.
@@ -120,7 +121,7 @@
 - [x] CI workflow covers frozen setup, public boundary, non-integration tests, conditional ALE integration, Ruff, and build.
 - [x] v0.2 pins workflow actions/runtime and adds PixelCatch, format, and JavaScript gates.
 - [x] CI-equivalent commands and the consolidated v0.2 local gate pass.
-- [ ] Hosted CI awaits the authorized first commit and push; no hosted result is claimed.
+- [x] Hosted CI passes locked setup, boundary, non-integration, PixelCatch, Pong/ALE integration, lint, format, JavaScript, and build gates.
 
 ## Loop 6 — Portfolio and independent gate
 

@@ -2,10 +2,10 @@
 
 All notable changes to ArcadeRL Studio are documented here.
 
-## 0.2.0 - Unreleased
+## 0.2.0 - 2026-08-30
 
-Local implementation, the consolidated engineering gate, and the independent
-no-blocker release review are complete; the first hosted CI run is pending.
+Local implementation, the consolidated engineering gate, the independent
+no-blocker release review, and the first hosted CI run are complete.
 
 ### Added
 

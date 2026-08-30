@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-22
 **Last reconciled:** 2026-08-30
-**Status:** local v0.2 engineering gate and independent no-blocker release review passed; hosted CI pending.
+**Status:** local v0.2 engineering gate, independent no-blocker release review, public repository, and hosted CI passed; source tag/release pending.
 
 ## Product outcome
 
@@ -23,7 +23,7 @@ Pong/DQN remains the learning-evidence proof point. The dependency-free PixelCat
 | Evaluation depth | Fixed CPU epsilon-`0` checkpoint protocol over seeds `1000..1009` | Raw episodes, aggregates, target identity, and immutable artifact validated |
 | Comparison | Registry-resolved protocol matching and descriptive deltas | No manual values, winner, significance, or training-stability claim |
 | Inference playback | Greedy checkpoint rollout with `rgb_array` capture | 24 real `160 x 210` PNG frames in the smoke pipeline |
-| Packaging | uv lock, wheel/sdist, CPU Docker/Compose, CI workflow | Local setup/build/container/CI-equivalent pass; hosted CI unverified |
+| Packaging | uv lock, wheel/sdist, CPU Docker/Compose, CI workflow | Local setup/build/container and hosted CI pass |
 | Public evidence | Sanitized JSON/CSV/SVG with manifest-linked provenance | Imported idempotently; historical checkpoint bytes unavailable |
 
 ## Architecture decision
@@ -35,7 +35,7 @@ Celery, Redis, Postgres, Node, cloud storage, external services, and a plugin ma
 ## Acceptance evidence
 
 - [x] The independent source root was verified and left unchanged; its `.git`, local environments, caches, private files, and runtime artifacts were not copied.
-- [x] The destination is an independent unborn `main` repository with no remote.
+- [x] The destination began as an independent unborn repository and is now public at <https://github.com/NavidBroumandfar/arcade-rl-studio> without inheriting source Git history.
 - [x] The public-boundary suite scans all unignored public candidates and rejects prohibited paths, tokens, model/archive types, oversized files, and private framing.
 - [x] Historical evidence retains configuration, source/runtime identity, hashes, raw evaluation records, claims, and limitations.
 - [x] Frozen uv setup and wheel/sdist build pass.
@@ -58,7 +58,7 @@ Celery, Redis, Postgres, Node, cloud storage, external services, and a plugin ma
 - [x] Portfolio claims preserve the single-training-seed/local-protocol boundary and distinguish smoke verification from learning evidence.
 - [x] The consolidated 265-test zero-warning suite, public/leak scans, browser, build, and restricted-container checks pass.
 - [x] Independent v0.2 product, UX, reliability, privacy, security, provenance, and release review issued GO with no blocking findings.
-- [ ] Hosted CI is pending the authorized first commit and push; no hosted result is claimed here.
+- [x] Hosted CI run [33322950552](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33322950552) passes all configured gates, including real Pong/ALE integration.
 - [x] The prior independent product, UX, reliability, privacy, security, and release review found no blocking issue for the local v0.1 gate on 2026-08-22.
 
 ## Honest product limits
@@ -67,4 +67,4 @@ The imported checkpoint identity is registered but its bytes are not public, so 
 
 ## Authority boundary
 
-Local implementation, tests, browser checks, and container checks were authorized. Navid has now authorized the final-gated Git/GitHub source release workflow, but no commit, remote, push, hosted CI result, or source release has occurred at this snapshot. Deployment, credential exposure, production mutation, purchases, and publication of model binaries remain unauthorized.
+Local implementation, tests, browser checks, container checks, the public repository, commits, push, hosted CI, and final-gated source release were authorized. The repository and hosted CI now exist; the `v0.2.0` source tag/release is the remaining step. Deployment, credential exposure, production mutation, purchases, hosted services, public checkpoints, and publication of model binaries remain unauthorized.

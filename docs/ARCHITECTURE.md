@@ -1,7 +1,7 @@
 # ArcadeRL Studio Architecture
 
 **Decision:** one local Python service, embedded SQLite, verified filesystem artifacts, and one subprocess per run.
-**Implementation status:** the v0.2 local engineering gate and independent no-blocker release review pass; hosted CI is pending.
+**Implementation status:** the v0.2 local engineering gate, independent no-blocker release review, public repository, and hosted CI pass.
 **Decision date:** 2026-08-22
 **Last reviewed:** 2026-08-30
 
@@ -142,7 +142,7 @@ Browser verification covered a `1440`-pixel desktop viewport and a `390`-pixel m
 
 The CPU image uses a digest-pinned Python `3.13.15` slim base and pinned `uv 0.11.18`. It runs as UID `10001` with a read-only root filesystem, all capabilities dropped, `no-new-privileges`, bounded `tmpfs`, one persisted `/app/data` volume, and an HTTP healthcheck. Compose publishes only `127.0.0.1:8000`. A real container pipeline and volume persistence across restart have passed locally.
 
-`.github/workflows/ci.yml` pins action SHAs, `uv 0.11.18`, and uv-managed Linux Python `3.13.13`. It runs locked setup, public-boundary and non-integration tests, dependency-free PixelCatch integration, a direct ALE probe and conditional Pong integration, Ruff lint/format, JavaScript syntax, and package build. Local macOS uses Python `3.13.12`, while the container uses Linux Python `3.13.15`; these pins do not claim bit-for-bit cross-platform identity. A hosted workflow run is not claimed until it passes.
+`.github/workflows/ci.yml` pins action SHAs, `uv 0.11.18`, and uv-managed Linux Python `3.13.13`. It runs locked setup, public-boundary and non-integration tests, dependency-free PixelCatch integration, a direct ALE probe and conditional Pong integration, Ruff lint/format, JavaScript syntax, and package build. Local macOS uses Python `3.13.12`, while the container uses Linux Python `3.13.15`; these pins do not claim bit-for-bit cross-platform identity. Hosted run [33322950552](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/runs/33322950552) passed the entire path, including Pong/ALE integration.
 
 ## Decisions and trade-offs
 
