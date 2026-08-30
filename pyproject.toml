@@ -1,0 +1,75 @@
+[project]
+name = "arcade-rl-studio"
+version = "0.2.0"
+description = "A local-first control plane for reproducible reinforcement-learning experiments"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = { file = "LICENSE" }
+authors = [{ name = "Navid Broumandfar" }]
+
+dependencies = [
+  "ale-py==0.12.1",
+  "fastapi>=0.116,<1",
+  "gymnasium[atari]==1.3.0",
+  "numpy>=2.0,<3",
+  "opencv-python-headless==5.0.0.93",
+  "torch==2.13.0",
+  "tqdm>=4.67,<5",
+  "uvicorn[standard]>=0.35,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/NavidBroumandfar/arcade-rl-studio"
+Repository = "https://github.com/NavidBroumandfar/arcade-rl-studio"
+Issues = "https://github.com/NavidBroumandfar/arcade-rl-studio/issues"
+Documentation = "https://github.com/NavidBroumandfar/arcade-rl-studio/tree/main/docs"
+
+[project.scripts]
+arcade-rl = "arcade_rl.cli:main"
+arcade-rl-evaluate = "arcade_rl.cli:main_evaluate"
+arcade-rl-preflight = "arcade_rl.cli:main_preflight"
+arcade-rl-serve = "arcade_rl.web.app:main"
+arcade-rl-train = "arcade_rl.cli:main_train"
+
+[dependency-groups]
+dev = [
+  "httpx2==2.12.0",
+  "pytest>=9,<10",
+  "ruff>=0.14,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arcade_rl"]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+filterwarnings = [
+  "error::ResourceWarning",
+  "error::starlette.exceptions.StarletteDeprecationWarning",
+  "error::pytest.PytestUnraisableExceptionWarning",
+]
+testpaths = ["tests"]
+markers = [
+  "integration: exercises a real subprocess, model, evaluation, and playback lifecycle",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

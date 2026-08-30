@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Boundary, tests, lint, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      UV_PYTHON: "3.13.15"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: "0.11.18"
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.13.15
+
+      - name: Verify lockfile
+        run: uv lock --check
+
+      - name: Install locked dependencies
+        run: uv sync --all-groups --locked
+
+      - name: Run public-boundary test
+        run: uv run pytest tests/test_public_boundary.py -q
+
+      - name: Run non-integration tests
+        run: uv run pytest -m "not integration" -q
+
+      - name: Run dependency-free product integration
+        run: uv run pytest tests/test_pixel_catch.py -q
+
+      - name: Probe ALE runtime directly
+        id: ale-runtime
+        continue-on-error: true
+        run: uv run python -c 'import ale_py; import gymnasium as gym; gym.register_envs(ale_py); env = gym.make("ALE/Pong-v5"); env.reset(seed=42); env.close()'
+
+      - name: Validate ArcadeRL ALE preflight
+        id: app-preflight
+        if: steps.ale-runtime.outcome == 'success'
+        run: uv run arcade-rl-preflight --config configs/pong_smoke.toml
+
+      - name: Run ALE integration tests
+        if: steps.ale-runtime.outcome == 'success' && steps.app-preflight.outcome == 'success'
+        run: uv run pytest -m integration -q --ignore=tests/test_pixel_catch.py
+
+      - name: Report unavailable ALE integration runtime
+        if: steps.ale-runtime.outcome != 'success'
+        run: echo "::notice title=ALE integration skipped::The runner could not initialize the locked ALE/Pong runtime directly; no integration pass is claimed."
+
+      - name: Lint
+        run: uv run ruff check src tests
+
+      - name: Check formatting
+        run: uv run ruff format --check src tests
+
+      - name: Check dashboard JavaScript syntax
+        run: node --check src/arcade_rl/web/static/app.js
+
+      - name: Build package
+        run: uv build

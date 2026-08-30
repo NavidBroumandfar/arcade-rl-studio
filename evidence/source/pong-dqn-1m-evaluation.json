@@ -1,0 +1,137 @@
+{
+  "aggregate": {
+    "episodes": 10,
+    "max_reward": 9.0,
+    "mean_length": 3039.1,
+    "mean_reward": -5.2,
+    "min_reward": -11.0,
+    "std_length": 323.2848434430541,
+    "std_reward": 7.547184905645283,
+    "total_reward": -52.0
+  },
+  "checkpoint": "runs/baseline-seed42-continuous-1m/checkpoint-complete-001000000.pt",
+  "checkpoint_sha256": "3247ed63667172d1aaecff7e5138a9df9d8b0f1e086ed41c29a6af0498c940a2",
+  "checkpoint_status": "complete",
+  "checkpoint_step": 1000000,
+  "checkpoint_training_complete": true,
+  "config": {
+    "environment": {
+      "clip_reward": true,
+      "env_id": "ALE/Pong-v5",
+      "frame_skip": 4,
+      "frame_stack": 4,
+      "noop_max": 30,
+      "repeat_action_probability": 0.0,
+      "screen_size": 84,
+      "terminal_on_life_loss": false
+    },
+    "evaluation": {
+      "episodes": 10,
+      "epsilon": 0.0,
+      "seed": 1000
+    },
+    "training": {
+      "batch_size": 32,
+      "checkpoint_frequency": 50000,
+      "epsilon_decay_steps": 250000,
+      "epsilon_end": 0.1,
+      "epsilon_start": 1.0,
+      "gamma": 0.99,
+      "learning_rate": 0.0001,
+      "learning_starts": 20000,
+      "max_grad_norm": 10.0,
+      "replay_capacity": 50000,
+      "seed": 42,
+      "target_update_frequency": 10000,
+      "total_steps": 1000000,
+      "train_frequency": 4
+    }
+  },
+  "configured_total_steps": 1000000,
+  "device": "mps",
+  "env_id": "ALE/Pong-v5",
+  "episodes": [
+    {
+      "episode": 1,
+      "length": 3124,
+      "reward": 9.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 2,
+      "length": 2655,
+      "reward": -11.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 3,
+      "length": 2659,
+      "reward": -11.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 4,
+      "length": 2662,
+      "reward": -11.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 5,
+      "length": 2660,
+      "reward": -11.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 6,
+      "length": 3402,
+      "reward": -4.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 7,
+      "length": 3208,
+      "reward": -9.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 8,
+      "length": 3402,
+      "reward": -4.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 9,
+      "length": 3205,
+      "reward": -9.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 10,
+      "length": 3414,
+      "reward": 9.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "evaluation_complete": true,
+  "policy": "checkpoint",
+  "runtime_versions": {
+    "ale_py": "0.12.1",
+    "device": "mps",
+    "gymnasium": "1.3.0",
+    "numpy": "2.5.2",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.12",
+    "torch": "2.13.0"
+  },
+  "seed": 1000
+}

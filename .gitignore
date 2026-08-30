@@ -1,0 +1,34 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Local experiment state. Curated, public-safe evidence lives under evidence/.
+data/jobs/*
+data/models/*
+data/runs/*
+data/*.sqlite3
+data/*.sqlite3-*
+!data/jobs/.gitkeep
+!data/models/.gitkeep
+!data/runs/.gitkeep
+runs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Runtime and browser verification artifacts.
+output/
+.playwright-cli/
+coverage.xml
+.coverage
+htmlcov/

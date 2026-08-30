@@ -1,0 +1,33 @@
+# Verification-only configuration. Results from this short run are not
+# evidence of learning and must not be compared with the baseline experiment.
+
+[environment]
+env_id = "ALE/Pong-v5"
+frame_skip = 4
+frame_stack = 4
+screen_size = 84
+noop_max = 30
+repeat_action_probability = 0.0
+terminal_on_life_loss = false
+clip_reward = true
+
+[training]
+seed = 42
+total_steps = 256
+learning_starts = 64
+train_frequency = 4
+batch_size = 16
+gamma = 0.99
+learning_rate = 0.0001
+replay_capacity = 256
+target_update_frequency = 64
+checkpoint_frequency = 128
+epsilon_start = 1.0
+epsilon_end = 0.1
+epsilon_decay_steps = 128
+max_grad_norm = 10.0
+
+[evaluation]
+episodes = 2
+epsilon = 0.0
+seed = 1000

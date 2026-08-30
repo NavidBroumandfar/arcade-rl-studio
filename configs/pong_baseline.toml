@@ -1,0 +1,30 @@
+[environment]
+env_id = "ALE/Pong-v5"
+frame_skip = 4
+frame_stack = 4
+screen_size = 84
+noop_max = 30
+repeat_action_probability = 0.0
+terminal_on_life_loss = false
+clip_reward = true
+
+[training]
+seed = 42
+total_steps = 1000000
+learning_starts = 20000
+train_frequency = 4
+batch_size = 32
+gamma = 0.99
+learning_rate = 0.0001
+replay_capacity = 50000
+target_update_frequency = 10000
+checkpoint_frequency = 50000
+epsilon_start = 1.0
+epsilon_end = 0.1
+epsilon_decay_steps = 250000
+max_grad_norm = 10.0
+
+[evaluation]
+episodes = 10
+epsilon = 0.0
+seed = 1000

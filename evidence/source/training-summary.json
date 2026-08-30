@@ -1,0 +1,23 @@
+{
+  "episode_count": 593,
+  "finite_loss_count": 245001,
+  "finite_loss_rate": 1.0,
+  "first_10_mean_return": -20.0,
+  "first_episode_step": 822,
+  "first_update_step": 20000,
+  "last_10_mean_return": -5.3,
+  "last_50_mean_return": -9.42,
+  "last_episode_step": 997985,
+  "last_update_step": 1000000,
+  "loss_max": 0.07620581984519958,
+  "loss_mean": 0.003321828081375115,
+  "loss_min": 3.6811128666158766e-05,
+  "loss_window": 100,
+  "nonfinite_loss_count": 0,
+  "resume_boundaries": [],
+  "return_window": 20,
+  "source_file": "runs/baseline-seed42-continuous-1m/metrics.jsonl",
+  "termination_count": 593,
+  "truncation_count": 0,
+  "update_count": 245001
+}

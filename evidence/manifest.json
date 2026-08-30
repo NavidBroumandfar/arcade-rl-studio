@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "imported-pong-dqn-seed42-1m",
+  "algorithm": "dqn",
+  "env_id": "ALE/Pong-v5",
+  "seed": 42,
+  "device": "mps",
+  "source_provenance_path": "evidence/source/provenance.json",
+  "checkpoint": {
+    "checkpoint_id": "imported-pong-dqn-1m-checkpoint",
+    "sha256": "3247ed63667172d1aaecff7e5138a9df9d8b0f1e086ed41c29a6af0498c940a2",
+    "step": 1000000,
+    "status": "imported",
+    "training_complete": true,
+    "path": null,
+    "available": false,
+    "format": "torch"
+  },
+  "evaluation_files": [
+    {
+      "evaluation_id": "imported-pong-dqn-1m-evaluation",
+      "artifact_id": "imported-pong-dqn-1m-evaluation-artifact",
+      "path": "evidence/source/pong-dqn-1m-evaluation.json",
+      "sha256": "7c8fa2f428ba4caa1c9f3fc2a870cd48ab1008e3186dd99e8a1ab386cb12629b",
+      "policy": "checkpoint"
+    },
+    {
+      "evaluation_id": "imported-pong-random-evaluation",
+      "artifact_id": "imported-pong-random-evaluation-artifact",
+      "path": "evidence/source/pong-random-evaluation.json",
+      "sha256": "2c2c9271582997ac75759046cde733024d9085e264521b16d91560b0b7c3ac2f",
+      "policy": "random"
+    }
+  ],
+  "supporting_artifacts": [
+    {
+      "artifact_id": "imported-pong-training-summary",
+      "path": "evidence/source/training-summary.json",
+      "sha256": "f160a74dcd9f49ba9011801c94d1f2628635d172f44ef9ecd088db68bf66ee91",
+      "kind": "json",
+      "role": "training_summary",
+      "mime_type": "application/json"
+    },
+    {
+      "artifact_id": "imported-pong-report-summary",
+      "path": "evidence/source/report-summary.json",
+      "sha256": "bb9135007d5d8eaad55a51f791363c4765b67903888ce692b2b1eb272e81fc1e",
+      "kind": "json",
+      "role": "report_summary",
+      "mime_type": "application/json"
+    },
+    {
+      "artifact_id": "imported-pong-provenance",
+      "path": "evidence/source/provenance.json",
+      "sha256": "9c7cca85e51d6d441ffcce83fad2edeccf8c9d08c79ea9cb07bc8e1a9ee2c9e0",
+      "kind": "json",
+      "role": "source_provenance",
+      "mime_type": "application/json"
+    },
+    {
+      "artifact_id": "imported-pong-evaluation-summary",
+      "path": "evidence/source/evaluation-summary.csv",
+      "sha256": "4e0a46bfbfd3d02e962ef64de3e3ba9b02ca0baa9b092670e3bc7b07afffa268",
+      "kind": "csv",
+      "role": "evaluation_summary",
+      "mime_type": "text/csv"
+    },
+    {
+      "artifact_id": "imported-pong-training-returns",
+      "path": "evidence/source/training-returns.svg",
+      "sha256": "b6d541b34ee25765c158e832c673c0d5cdfbe14fc90d6a81370a2a0a5fa2ba24",
+      "kind": "svg",
+      "role": "training_returns_plot",
+      "mime_type": "image/svg+xml"
+    }
+  ],
+  "limitations": [
+    "single training seed (42)",
+    "ten evaluation episodes",
+    "checkpoint bytes are not included in the public-safe project",
+    "historical source state was uncommitted",
+    "no convergence, robustness, human-level, or general Atari claim"
+  ],
+  "claim": {
+    "classification": "learning_single_seed",
+    "scope": "documented local single-training-seed descriptive protocol",
+    "public_safe": true
+  }
+}

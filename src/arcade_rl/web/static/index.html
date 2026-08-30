@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#06111b" />
+    <meta name="description" content="Local control room for reproducible reinforcement-learning runs." />
+    <title>ArcadeRL Studio // Control Room</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to control room</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="ArcadeRL Studio home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>
+            <span class="brand-name">ArcadeRL Studio</span>
+            <span class="brand-subtitle">local experiment control</span>
+          </span>
+        </a>
+        <div class="topbar-meta">
+          <span class="local-badge"><span class="status-dot" aria-hidden="true"></span> LOCAL</span>
+          <button class="quiet-button" id="refresh-button" type="button">Refresh <kbd>R</kbd></button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">RL / OBSERVABILITY / 01</p>
+            <h1 id="hero-title">See what the policy actually did.</h1>
+            <p class="hero-lede">
+              A quiet control room for bounded training, evaluation, and evidence.
+              Every number stays attached to its run, artifact, and caveat.
+            </p>
+          </div>
+          <div class="signal-trace" aria-label="Decorative raster scan evidence trace">
+            <svg viewBox="0 0 520 180" role="img" aria-labelledby="trace-title trace-description">
+              <title id="trace-title">Raster scan trace</title>
+              <desc id="trace-description">A cyan trace moving through a dark measurement grid.</desc>
+              <g class="trace-grid" aria-hidden="true">
+                <path d="M0 30H520M0 60H520M0 90H520M0 120H520M0 150H520" />
+                <path d="M40 0V180M120 0V180M200 0V180M280 0V180M360 0V180M440 0V180" />
+              </g>
+              <path class="trace-line" d="M0 136 L28 132 L40 96 L55 111 L74 109 L85 70 L105 90 L128 82 L146 108 L164 96 L180 114 L200 66 L222 77 L238 56 L255 94 L274 92 L295 118 L317 104 L335 108 L352 74 L375 83 L392 61 L415 78 L432 45 L452 66 L474 57 L492 85 L520 42" />
+              <circle class="trace-dot" cx="432" cy="45" r="4" />
+            </svg>
+            <span class="trace-caption">EVIDENCE TRACE / LIVE READ</span>
+          </div>
+        </section>
+
+        <div class="screen-grid">
+          <section class="panel launch-panel" aria-labelledby="launch-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">RUN CONTROL</p>
+                <h2 id="launch-title">Start a bounded job</h2>
+              </div>
+              <span class="panel-index">01</span>
+            </div>
+            <form id="job-form" class="job-form">
+              <label for="profile">Profile</label>
+              <select id="profile" name="profile">
+                <option value="smoke_pipeline">Smoke pipeline · train → eval</option>
+                <option value="pixel_catch_pipeline">PixelCatch · train → eval → playback</option>
+                <option value="checkpoint_evaluate">Registered checkpoint · 10-seed eval</option>
+                <option value="smoke_train">Smoke train · checkpoint</option>
+                <option value="random_evaluate">Random evaluation</option>
+                <option value="preflight">Environment preflight</option>
+              </select>
+              <div id="checkpoint-target-field" class="job-target-field" hidden>
+                <label for="checkpoint-target">Registered checkpoint</label>
+                <select id="checkpoint-target" name="checkpoint_id" aria-describedby="checkpoint-target-note"></select>
+                <p class="field-note" id="checkpoint-target-note">Only available completed or imported checkpoints are eligible. The evaluation protocol owns the ten seeds, CPU device, and epsilon 0.</p>
+              </div>
+              <label for="device">Execution device</label>
+              <select id="device" name="device" disabled aria-describedby="device-note">
+                <option value="profile-defined">Profile-defined · CPU smoke worker</option>
+              </select>
+              <div class="job-actions">
+                <button class="primary-button" type="submit" id="start-job">Start job <span aria-hidden="true">↗</span></button>
+                <button class="quiet-button cancel-button" type="button" id="cancel-job" disabled>Cancel active job</button>
+              </div>
+              <p class="field-note" id="device-note">The closed worker profile owns its device. Profiles are allowlisted; the API never accepts a shell command.</p>
+            </form>
+            <div class="job-feedback" id="job-feedback" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="panel runs-panel" aria-labelledby="runs-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">RUN LEDGER</p>
+                <h2 id="runs-title">Recent runs</h2>
+              </div>
+              <span class="panel-index">02</span>
+            </div>
+            <div id="runs-state" class="loading-state" aria-live="polite">Reading the local registry…</div>
+            <div id="run-list" class="run-list" role="list" aria-label="Recent reinforcement-learning runs"></div>
+          </section>
+
+          <section class="panel telemetry-panel" aria-labelledby="telemetry-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">TELEMETRY</p>
+                <h2 id="telemetry-title">Selected run</h2>
+              </div>
+              <span class="panel-index">03</span>
+            </div>
+            <div id="selected-run" class="selected-run empty-state">Select a run to inspect its recorded metrics.</div>
+            <div class="chart-frame" id="chart-frame" aria-live="polite">
+              <svg id="metric-chart" viewBox="0 0 760 230" role="img" aria-labelledby="chart-title chart-description">
+                <title id="chart-title">Run metric chart</title>
+                <desc id="chart-description">No finite training metrics or evaluation episode rewards are registered for the selected run.</desc>
+                <g class="chart-grid" aria-hidden="true">
+                  <path d="M48 30H740M48 80H740M48 130H740M48 180H740" />
+                  <path d="M48 30V180M220 30V180M394 30V180M567 30V180M740 30V180" />
+                </g>
+                <polyline id="metric-line" class="metric-line" points="" />
+                <g id="metric-points" class="metric-points"></g>
+                <text x="48" y="210" class="axis-label" id="chart-axis-label">STEP</text>
+                <text x="16" y="36" class="axis-label" transform="rotate(-90 16,36)">VALUE</text>
+              </svg>
+              <div id="chart-state" class="chart-state">No metrics recorded yet.</div>
+            </div>
+            <p id="chart-summary" class="chart-summary" aria-live="polite">No finite training metrics or evaluation episode rewards are registered for the selected run.</p>
+            <div id="evaluation-summary" class="evaluation-summary empty-state">Evaluation records appear here when the selected run has been evaluated.</div>
+          </section>
+
+          <aside class="panel provenance-panel" aria-labelledby="provenance-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">CHAIN OF CUSTODY</p>
+                <h2 id="provenance-title">Provenance</h2>
+              </div>
+              <span class="panel-index">04</span>
+            </div>
+            <dl class="provenance-list" id="provenance-list">
+              <div><dt>Source</dt><dd>—</dd></div>
+              <div><dt>Config</dt><dd>—</dd></div>
+              <div><dt>Runtime</dt><dd>—</dd></div>
+              <div><dt>Seed / device</dt><dd>—</dd></div>
+              <div><dt>Command</dt><dd>—</dd></div>
+            </dl>
+            <div class="caveat-box" id="caveat-box">Select a run to see its limitations and public claim boundary.</div>
+          </aside>
+
+          <section class="panel comparison-panel" id="comparison-panel" aria-labelledby="comparison-title" aria-describedby="comparison-help" aria-busy="false">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">EVIDENCE DELTA</p>
+                <h2 id="comparison-title">Checkpoint comparison</h2>
+              </div>
+              <span class="panel-index">05</span>
+            </div>
+            <div class="comparison-body">
+              <p class="comparison-help" id="comparison-help">Compare two registered greedy evaluations. Only completed or imported checkpoint-policy records with epsilon 0 appear here.</p>
+              <div class="comparison-controls">
+                <div class="comparison-field">
+                  <label for="left-evaluation">Left evaluation</label>
+                  <select id="left-evaluation" aria-describedby="comparison-help">
+                    <option value="">Select a completed evaluation</option>
+                  </select>
+                </div>
+                <div class="comparison-field">
+                  <label for="right-evaluation">Right evaluation</label>
+                  <select id="right-evaluation" aria-describedby="comparison-help">
+                    <option value="">Select a completed evaluation</option>
+                  </select>
+                </div>
+                <button class="primary-button comparison-button" type="button" id="compare-button" disabled>Compare checkpoints <span aria-hidden="true">↗</span></button>
+              </div>
+              <div id="comparison-status" class="comparison-state" data-state="idle" role="status" aria-live="polite" aria-atomic="true">Choose two registered evaluations to compare their evidence.</div>
+              <div id="comparison-result" class="comparison-result" hidden></div>
+              <p class="comparison-note">Population SD is observed spread, not a confidence interval (CI). With one episode, SD=0 is uninformative.</p>
+            </div>
+          </section>
+
+          <section class="panel playback-panel" aria-labelledby="playback-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">POLICY VIEWER</p>
+                <h2 id="playback-title">Registered playback</h2>
+              </div>
+              <span class="panel-index">06</span>
+            </div>
+            <div class="playback-layout">
+              <div class="frame-window" id="frame-window">
+                <div class="frame-gate" id="frame-gate" role="status" aria-live="polite">Playback unlocks when a complete checkpoint has registered rgb_array frames.</div>
+                <img id="playback-frame" alt="Selected policy playback frame" hidden />
+              </div>
+              <div class="playback-meta">
+                <p class="micro-label">FRAME MANIFEST</p>
+                <p id="playback-count">No manifest loaded.</p>
+                <div class="playback-controls">
+                  <button class="quiet-button" id="previous-frame" type="button" disabled aria-label="Previous playback frame">←</button>
+                  <span id="frame-number" aria-live="polite">— / —</span>
+                  <button class="quiet-button" id="next-frame" type="button" disabled aria-label="Next playback frame">→</button>
+                </div>
+                <p class="field-note">Frames are served only after registry, path, and SHA-256 checks pass. No simulation fallback.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>ARCADE RL STUDIO / LOCAL CONTROL SURFACE</span>
+        <span>Bound to <code>127.0.0.1</code> by default · no auth · no remote state</span>
+      </footer>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

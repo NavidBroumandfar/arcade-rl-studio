@@ -1,0 +1,34 @@
+services:
+  arcade-rl-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: arcade-rl-studio:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ARCADE_RL_DATA_DIR: /app/data
+    volumes:
+      - arcade_rl_data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: "no"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+volumes:
+  arcade_rl_data:

@@ -1,0 +1,244 @@
+{
+  "artifacts": [
+    "results/report/dqn_architecture_flow.svg",
+    "results/report/evaluation_summary.csv",
+    "results/report/evaluation_summary.svg",
+    "results/report/evaluation_termination.csv",
+    "results/report/evaluation_termination.svg",
+    "results/report/report_summary.json",
+    "results/report/training_diagnostics.csv",
+    "results/report/training_diagnostics.svg",
+    "results/report/training_episode_returns.csv",
+    "results/report/training_returns.svg",
+    "results/report/training_summary.json"
+  ],
+  "evaluation": {
+    "rows": [
+      {
+        "checkpoint_sha256": null,
+        "checkpoint_status": null,
+        "checkpoint_step": null,
+        "checkpoint_training_complete": null,
+        "env_id": "ALE/Pong-v5",
+        "episodes": 10,
+        "label": "Random policy",
+        "max_reward": -19.0,
+        "mean_length": 947.3,
+        "mean_reward": -20.2,
+        "min_reward": -21.0,
+        "policy": "random",
+        "run_id": "random",
+        "seed": 1000,
+        "source_file": "results/random-policy-seed1000-provenance.json",
+        "std_length": 126.58202874025997,
+        "std_reward": 0.7483314773547883,
+        "terminated_count": 10,
+        "truncated_count": 0,
+        "truncated_rate": 0.0
+      },
+      {
+        "checkpoint_sha256": "a968732a7ce40e9614f489a659c278e410c311245740ab9ff7fbb164f450272f",
+        "checkpoint_status": "running",
+        "checkpoint_step": 50000,
+        "checkpoint_training_complete": false,
+        "env_id": "ALE/Pong-v5",
+        "episodes": 10,
+        "label": "DQN checkpoint (50,000 steps)",
+        "max_reward": -1.0,
+        "mean_length": 6048.1,
+        "mean_reward": -17.0,
+        "min_reward": -21.0,
+        "policy": "checkpoint",
+        "run_id": "dqn-50000",
+        "seed": 1000,
+        "source_file": "results/dqn-50000-seed42-immutable-eval1000.json",
+        "std_length": 10474.575394258232,
+        "std_reward": 8.0,
+        "terminated_count": 8,
+        "truncated_count": 2,
+        "truncated_rate": 0.2
+      },
+      {
+        "checkpoint_sha256": "81db5a74300ddb5d3cdb3f1b981c3819bbd0edff73574e1f3b84af6750b48e4f",
+        "checkpoint_status": "running",
+        "checkpoint_step": 250000,
+        "checkpoint_training_complete": false,
+        "env_id": "ALE/Pong-v5",
+        "episodes": 10,
+        "label": "DQN checkpoint (250,000 steps)",
+        "max_reward": -21.0,
+        "mean_length": 1276.5,
+        "mean_reward": -21.0,
+        "min_reward": -21.0,
+        "policy": "checkpoint",
+        "run_id": "dqn-250000",
+        "seed": 1000,
+        "source_file": "results/dqn-250000-seed42-immutable-eval1000.json",
+        "std_length": 559.8887835990287,
+        "std_reward": 0.0,
+        "terminated_count": 10,
+        "truncated_count": 0,
+        "truncated_rate": 0.0
+      },
+      {
+        "checkpoint_sha256": "3247ed63667172d1aaecff7e5138a9df9d8b0f1e086ed41c29a6af0498c940a2",
+        "checkpoint_status": "complete",
+        "checkpoint_step": 1000000,
+        "checkpoint_training_complete": true,
+        "env_id": "ALE/Pong-v5",
+        "episodes": 10,
+        "label": "DQN checkpoint (1,000,000 steps)",
+        "max_reward": 9.0,
+        "mean_length": 3039.1,
+        "mean_reward": -5.2,
+        "min_reward": -11.0,
+        "policy": "checkpoint",
+        "run_id": "dqn-1000000",
+        "seed": 1000,
+        "source_file": "results/dqn-1000000-seed42-continuous-eval1000.json",
+        "std_length": 323.2848434430541,
+        "std_reward": 7.547184905645283,
+        "terminated_count": 10,
+        "truncated_count": 0,
+        "truncated_rate": 0.0
+      }
+    ],
+    "termination_rows": [
+      {
+        "checkpoint_sha256": null,
+        "episodes": 10,
+        "label": "Random policy",
+        "outcome": "terminated",
+        "rate": 1.0,
+        "run_id": "random",
+        "source_file": "results/random-policy-seed1000-provenance.json"
+      },
+      {
+        "checkpoint_sha256": null,
+        "episodes": 0,
+        "label": "Random policy",
+        "outcome": "truncated",
+        "rate": 0.0,
+        "run_id": "random",
+        "source_file": "results/random-policy-seed1000-provenance.json"
+      },
+      {
+        "checkpoint_sha256": "a968732a7ce40e9614f489a659c278e410c311245740ab9ff7fbb164f450272f",
+        "episodes": 8,
+        "label": "DQN checkpoint (50,000 steps)",
+        "outcome": "terminated",
+        "rate": 0.8,
+        "run_id": "dqn-50000",
+        "source_file": "results/dqn-50000-seed42-immutable-eval1000.json"
+      },
+      {
+        "checkpoint_sha256": "a968732a7ce40e9614f489a659c278e410c311245740ab9ff7fbb164f450272f",
+        "episodes": 2,
+        "label": "DQN checkpoint (50,000 steps)",
+        "outcome": "truncated",
+        "rate": 0.2,
+        "run_id": "dqn-50000",
+        "source_file": "results/dqn-50000-seed42-immutable-eval1000.json"
+      },
+      {
+        "checkpoint_sha256": "81db5a74300ddb5d3cdb3f1b981c3819bbd0edff73574e1f3b84af6750b48e4f",
+        "episodes": 10,
+        "label": "DQN checkpoint (250,000 steps)",
+        "outcome": "terminated",
+        "rate": 1.0,
+        "run_id": "dqn-250000",
+        "source_file": "results/dqn-250000-seed42-immutable-eval1000.json"
+      },
+      {
+        "checkpoint_sha256": "81db5a74300ddb5d3cdb3f1b981c3819bbd0edff73574e1f3b84af6750b48e4f",
+        "episodes": 0,
+        "label": "DQN checkpoint (250,000 steps)",
+        "outcome": "truncated",
+        "rate": 0.0,
+        "run_id": "dqn-250000",
+        "source_file": "results/dqn-250000-seed42-immutable-eval1000.json"
+      },
+      {
+        "checkpoint_sha256": "3247ed63667172d1aaecff7e5138a9df9d8b0f1e086ed41c29a6af0498c940a2",
+        "episodes": 10,
+        "label": "DQN checkpoint (1,000,000 steps)",
+        "outcome": "terminated",
+        "rate": 1.0,
+        "run_id": "dqn-1000000",
+        "source_file": "results/dqn-1000000-seed42-continuous-eval1000.json"
+      },
+      {
+        "checkpoint_sha256": "3247ed63667172d1aaecff7e5138a9df9d8b0f1e086ed41c29a6af0498c940a2",
+        "episodes": 0,
+        "label": "DQN checkpoint (1,000,000 steps)",
+        "outcome": "truncated",
+        "rate": 0.0,
+        "run_id": "dqn-1000000",
+        "source_file": "results/dqn-1000000-seed42-continuous-eval1000.json"
+      }
+    ]
+  },
+  "evaluation_records": [
+    {
+      "checkpoint_sha256": null,
+      "checkpoint_step": null,
+      "run_id": "random",
+      "source_file": "results/random-policy-seed1000-provenance.json"
+    },
+    {
+      "checkpoint_sha256": "a968732a7ce40e9614f489a659c278e410c311245740ab9ff7fbb164f450272f",
+      "checkpoint_step": 50000,
+      "run_id": "dqn-50000",
+      "source_file": "results/dqn-50000-seed42-immutable-eval1000.json"
+    },
+    {
+      "checkpoint_sha256": "81db5a74300ddb5d3cdb3f1b981c3819bbd0edff73574e1f3b84af6750b48e4f",
+      "checkpoint_step": 250000,
+      "run_id": "dqn-250000",
+      "source_file": "results/dqn-250000-seed42-immutable-eval1000.json"
+    },
+    {
+      "checkpoint_sha256": "3247ed63667172d1aaecff7e5138a9df9d8b0f1e086ed41c29a6af0498c940a2",
+      "checkpoint_step": 1000000,
+      "run_id": "dqn-1000000",
+      "source_file": "results/dqn-1000000-seed42-continuous-eval1000.json"
+    }
+  ],
+  "inputs": {
+    "config_file": "configs/pong_baseline.toml",
+    "evaluation_files": [
+      "results/random-policy-seed1000-provenance.json",
+      "results/dqn-50000-seed42-immutable-eval1000.json",
+      "results/dqn-250000-seed42-immutable-eval1000.json",
+      "results/dqn-1000000-seed42-continuous-eval1000.json"
+    ],
+    "metrics_file": "runs/baseline-seed42-continuous-1m/metrics.jsonl"
+  },
+  "schema_version": 1,
+  "statistics": {
+    "standard_deviation": "population SD (ddof=0)"
+  },
+  "training": {
+    "episode_count": 593,
+    "finite_loss_count": 245001,
+    "finite_loss_rate": 1.0,
+    "first_10_mean_return": -20.0,
+    "first_episode_step": 822,
+    "first_update_step": 20000,
+    "last_10_mean_return": -5.3,
+    "last_50_mean_return": -9.42,
+    "last_episode_step": 997985,
+    "last_update_step": 1000000,
+    "loss_max": 0.07620581984519958,
+    "loss_mean": 0.003321828081375115,
+    "loss_min": 3.6811128666158766e-05,
+    "loss_window": 100,
+    "nonfinite_loss_count": 0,
+    "resume_boundaries": [],
+    "return_window": 20,
+    "source_file": "runs/baseline-seed42-continuous-1m/metrics.jsonl",
+    "termination_count": 593,
+    "truncation_count": 0,
+    "update_count": 245001
+  }
+}
