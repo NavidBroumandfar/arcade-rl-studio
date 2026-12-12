@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-08-30
 **Product state:** locally demonstrable v0.2 engineering gate and independent no-blocker release review passed
-**Repository:** `/Users/navidbr/Projects/ai-systems/arcade-rl-studio`
+**Working directory:** Repository root
 **Git:** public `main` at <https://github.com/NavidBroumandfar/arcade-rl-studio>; [`v0.2.0`](https://github.com/NavidBroumandfar/arcade-rl-studio/releases/tag/v0.2.0) is a published source release from green commit `542c5bc`
 
 ## Verified product workflow
