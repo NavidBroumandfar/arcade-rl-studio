@@ -1,12 +1,19 @@
 # ArcadeRL Studio
 
-[![ArcadeRL Studio. Which training run produced this replay?](docs/images/cover.png)](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki)
+[![ArcadeRL Studio. Replay a training run and trace it to the model that produced it.](docs/visuals/cover.svg)](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki)
 
 [Project guide](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki) · [Worked example](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki/Walkthrough) · [Design decisions](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki/Architecture)
 
 [![CI](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/workflows/ci.yml)
 
 **Which model made that move?** Start with a replay, then trace it back to the saved policy, the evaluation and the settings used for training. ArcadeRL Studio runs these reinforcement learning experiments locally. Each named run has its own process, an append-only SQLite record and a set of immutable files.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/visuals/workflow-mobile.svg">
+  <img width="100%" src="docs/visuals/workflow.svg" alt="One recorded checkpoint connects evaluation metrics and real playback frames to the same training run.">
+</picture>
+
+[Run registry](src/arcade_rl/registry.py) · [Evaluation](src/arcade_rl/evaluation.py) · [Playback checks](src/arcade_rl/playback.py)
 
 Pong and the dependency-free PixelCatch task are the two implemented environments for the convolutional DQN. Small `EnvironmentAdapter`, `Policy`, and `Agent` protocols keep the orchestration boundary replaceable. PixelCatch proves the environment seam and shared image-based lifecycle; it does not prove algorithm extensibility.
 
