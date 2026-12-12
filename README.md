@@ -1,8 +1,12 @@
 # ArcadeRL Studio
 
+[![ArcadeRL Studio. Which training run produced this replay?](docs/images/cover.png)](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki)
+
+[Project guide](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki) · [Worked example](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki/Walkthrough) · [Design decisions](https://github.com/NavidBroumandfar/arcade-rl-studio/wiki/Architecture)
+
 [![CI](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/NavidBroumandfar/arcade-rl-studio/actions/workflows/ci.yml)
 
-ArcadeRL Studio is a local-first control plane for reproducible reinforcement-learning experiments. A named run moves through one subprocess, an append-only SQLite registry, immutable filesystem artifacts, evaluation, and genuine browser playback.
+**Which model made that move?** Start with a replay, then trace it back to the saved policy, the evaluation and the settings used for training. ArcadeRL Studio runs these reinforcement learning experiments locally. Each named run has its own process, an append-only SQLite record and a set of immutable files.
 
 Pong and the dependency-free PixelCatch task are the two implemented environments for the convolutional DQN. Small `EnvironmentAdapter`, `Policy`, and `Agent` protocols keep the orchestration boundary replaceable. PixelCatch proves the environment seam and shared image-based lifecycle; it does not prove algorithm extensibility.
 
